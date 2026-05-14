@@ -1,0 +1,80 @@
+{% extends "finance/base.html" %}
+
+{% block content %}
+
+<div class="container mx-auto px-4 py-6">
+
+    <!-- Summary Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+
+        <!-- Total Income -->
+        <div class="bg-white p-6 rounded-lg shadow-md">
+            <h2 class="text-xl font-semibold text-gray-800">Total Income</h2>
+            <p class="text-3xl font-bold text-indigo-500">
+                ${{ total_income|floatformat:2 }}
+            </p>
+        </div>
+
+        <!-- Total Expenses -->
+        <div class="bg-white p-6 rounded-lg shadow-md">
+            <h2 class="text-xl font-semibold text-gray-800">Total Expenses</h2>
+            <p class="text-3xl font-bold text-red-500">
+                ${{ total_expense|floatformat:2 }}
+            </p>
+        </div>
+
+        <!-- Net Savings -->
+        <div class="bg-white p-6 rounded-lg shadow-md">
+            <h2 class="text-xl font-semibold text-gray-800">Net Savings</h2>
+            <p class="text-3xl font-bold text-indigo-600">
+                ${{ net_savings|floatformat:2 }}
+            </p>
+        </div>
+
+    </div>
+
+    <!-- Goals Section -->
+    <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+        <h2 class="text-2xl font-semibold text-gray-800 mb-4">Your Goals</h2>
+
+        <ul class="space-y-4">
+            {% for item in goal_progress %}
+            <li class="flex justify-between items-center border-b pb-3">
+
+                <!-- Goal Info -->
+                <div class="text-gray-800">
+                    <p class="font-semibold">{{ item.goal.name }}</p>
+                    <p class="text-sm text-gray-600">
+                        Target: ${{ item.goal.target_amount|floatformat:2 }}
+                    </p>
+                    <p class="text-sm text-gray-600">
+                        Deadline: {{ item.goal.deadline }}
+                    </p>
+                </div>
+
+                <!-- Progress -->
+                <div class="text-right">
+                    <p class="text-xl font-bold text-indigo-500">
+                        {{ item.progress|floatformat:2 }}%
+                    </p>
+                </div>
+
+            </li>
+            {% empty %}
+            <p class="text-gray-500">No goals added yet.</p>
+            {% endfor %}
+        </ul>
+    </div>
+    <div class="text-center">
+
+<a href="{% url 'goal_add' %}" class="bg-indigo-500 text-white
+
+px-6 py-2 rounded-lg shadow-md hover:bg-indigo-600
+
+transition">Add New Goal</a>
+
+</div>
+
+</div>
+
+{% endblock content %}

@@ -1,0 +1,147 @@
+{% extends "finance/base.html" %}
+{% block title %}Register{% endblock title %}</title>
+   {% block content %}
+   
+    <div class = " max-w-md mx-auto bg-white p-6 rounded-lg shadow-md mt-10">
+        <h1 class = "text-2xl font-bold text-center text-indigo-600 mb-6"> Create and account</h1>
+        <form action="" class="" method = "post"> <!--when we use post must used {% csrf_token %}=make form secure and incerse  protection of our applciation-->
+            {% csrf_token %}
+        <!--USERNAME--> 
+        <div>
+                <label  class = "block text-gray-700 font-semibold mb-2" for="id_username">Username</label>
+                <input type="text" name="username" id="id_username"  class="w-full p-3 border rounded-1g
+                focus: outline-none focus:ring-2 focus:ring-indigo-500"
+                placeholder="Enter your username" required>
+            {% if form.username.errors  %} <!--in form if username has any error then only this (p) code will execute --> 
+            <p class='text-red-500 text-sm mt-1'>{{form.username.errors.0}}</p>
+            {% endif %}
+        </div>
+
+        <!--Email-->
+        <div>
+                <label  class = "block text-gray-700 font-semibold mb-2" for="id_email">Email</label>
+                <input type="email" name="email" id="id_email"  class="w-full p-3 border rounded-1g
+                focus: outline-none focus:ring-2 focus:ring-indigo-500"
+                placeholder="Enter your Email" required>
+            {% if form.email.errors  %} <!--in form ifemail has any error then only this (p) code will execute --> 
+            <p class='text-red-500 text-sm mt-1'>{{form.email.errors}}</p>
+            {% endif %}
+
+        </div>
+
+        <!--Passowwrd-->
+        <div>
+                <label  class = "block text-gray-700 font-semibold mb-2" for="id_password">Password</label>
+                <input type="password" name="password1" id="id_password1"  class="w-full p-3 border rounded-1g
+                focus: outline-none focus:ring-2 focus:ring-indigo-500"
+                placeholder="Enter your Password" required>
+            {% if form.password1.errors  %} <!--in form ifemail has any error then only this (p) code will execute --> 
+            <p class='text-red-500 text-sm mt-1'>{{form.password1.errors}}</p>
+            {% endif %}
+
+        </div>
+
+        <!--Password 2 means Confrim password-->
+        <div>
+                <label  class = "block text-gray-700 font-semibold mb-2" for="id_password">Password</label>
+                <input type="password" name="password2" id="id_password2"  class="w-full p-3 border rounded-1g
+                focus: outline-none focus:ring-2 focus:ring-indigo-500"
+                placeholder="Confrim your Password " required>
+            {% if form.password2.errors  %} <!--in form ifemail has any error then only this (p) code will execute --> 
+            <p class='text-red-500 text-sm mt-1'>{{form.password2.errors}}</p>
+            {% endif %}
+
+        </div>
+
+        <!--Submit button-->
+        <div class="text-center mt-3">
+            <button type = "submit"
+                class = " w-full bg-indigo-600 hover:bg-indigio-700 txt-white font-semibold py-3 rounded-lg transition">
+                Register
+        </button>
+        
+        </div>
+
+
+
+        </form>
+        <p class="text-center text-gray-600 mt-4">
+    Already have an account?
+    <a href="{% url 'login' %}" 
+       class="text-indigo-600 font-semibold hover:underline">
+        Login here
+    </a>
+</p>
+    </div>
+
+
+   {% endblock content %}
+
+
+
+    <div class = " max-w-md mx-auto bg-white p-6 rounded-lg shadow-md mt-10">
+        <h1 class = "text-2xl font-bold text-center text-indigo-600 mb-6"> Create and account</h1>
+        <form action="" class="" method = "post"> <!--when we use post must used {% csrf_token %}=make form secure and incerse  protection of our applciation-->
+            {% csrf_token %}
+        <!--USERNAME--> 
+        <div>
+                <label  class = "block text-gray-700 font-semibold mb-2" for="id_username">Username</label>
+                <input type="text" name="username" id="id_username"  class="w-full p-3 border rounded-1g
+                focus: outline-none focus:ring-2 focus:ring-indigo-500"
+                placeholder="Enter your username" required>
+            {% if form.username.errors  %} <!--in form if username has any error then only this (p) code will execute --> 
+            <p class='text-red-500 text-sm mt-1'>{{form.username.errors}}</p>
+            {% endif %}
+        </div>
+
+        <!--Email-->
+        <div>
+                <label  class = "block text-gray-700 font-semibold mb-2" for="id_email">Email</label>
+                <input type="email" name="email" id="id_email"  class="w-full p-3 border rounded-1g
+                focus: outline-none focus:ring-2 focus:ring-indigo-500"
+                placeholder="Enter your Email" required>
+            {% if form.email.errors  %} <!--in form ifemail has any error then only this (p) code will execute --> 
+            <p class='text-red-500 text-sm mt-1'>{{form.email.errors}}</p>
+            {% endif %}
+
+        </div>
+
+        <!--Passowwrd-->
+        <div>
+                <label  class = "block text-gray-700 font-semibold mb-2" for="id_password">Password</label>
+                <input type="password" name="password1" id="id_password1"  class="w-full p-3 border rounded-1g
+                focus: outline-none focus:ring-2 focus:ring-indigo-500"
+                placeholder="Enter your Password" required>
+            {% if form.password1.errors  %} <!--in form ifemail has any error then only this (p) code will execute --> 
+            <p class='text-red-500 text-sm mt-1'>{{form.password1.errors}}</p>
+            {% endif %}
+
+        </div>
+
+        <!--Password 2 means Confrim password-->
+        <div>
+                <label  class = "block text-gray-700 font-semibold mb-2" for="id_password">Password</label>
+                <input type="password" name="password2" id="id_password2"  class="w-full p-3 border rounded-1g
+                focus: outline-none focus:ring-2 focus:ring-indigo-500"
+                placeholder="Confrim your Password " required>
+            {% if form.password2.errors  %} <!--in form ifemail has any error then only this (p) code will execute --> 
+            <p class='text-red-500 text-sm mt-1'>{{form.password2.errors}}</p>
+            {% endif %}
+
+        </div>
+
+        <!--Submit button-->
+        <div class="text-center mt-3">
+            <button type = "submit"
+                class = " w-full bg-indigo-600 hover:bg-indigio-700 txt-white font-semibold py-3 rounded-lg transition">
+                Register
+        </button>
+        
+        </div>
+
+
+
+        </form>
+    </div>
+
+
